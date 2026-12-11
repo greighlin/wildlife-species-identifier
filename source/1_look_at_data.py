@@ -25,7 +25,7 @@ lines = []
 
 # 1 and 2: count the photos and open every one of them.
 broken, widths, heights = [], [], []
-for folder in ["train_mini", "val"]:
+for folder in ["train_mini", "val", "recent"]:
     counts = Counter()
     for row in species:
         for file in (DATA / folder / row["folder"]).glob("*.jpg"):

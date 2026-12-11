@@ -45,7 +45,8 @@ A page opens in the browser. Drop a photo in.
 
 | File in `source` | What it does | Results in |
 |---|---|---|
-| `0_download.py` | Gets the mammal photos | `data` |
+| `0_download.py` | Gets the mammal photos from the iNaturalist 2021 archive | `data` |
+| `0_download_recent.py` | Gets newer photos (2022 or later) from the iNaturalist API | `data` |
 | `1_look_at_data.py` | Counts photos, finds broken files, draws samples | `docs/results/data` |
 | `2_split_and_load.py` | Splits photos into train, validation and test | `docs/results/split` |
 | `3_first_model.py` | Baseline: trains only the new last layer | `docs/results/baseline` |
@@ -60,15 +61,29 @@ A page opens in the browser. Drop a photo in.
 
 ## Results
 
-Training is running. Scores and charts are added here when it ends.
+The data is collected. The model steps (3 to 9) are written and get trained and scored in the next stage of the capstone.
 
 ## The data
 
-[iNaturalist 2021](https://github.com/visipedia/inat_comp/tree/master/2021), mammals only: 246 species, 50 training photos and 10 test photos each. Non-commercial research and education use. The photos are not stored here; step 0 downloads them.
+More than 16,800 photos of 246 wild mammal species, from two sources:
+
+| Source | How I collect it | Photos | Used for |
+|---|---|---|---|
+| [iNaturalist 2021 competition archive](https://github.com/visipedia/inat_comp/tree/master/2021) | `0_download.py` reads the two archives (53 GB) as a stream from iNaturalist's public storage and keeps only the mammal folders | 12,300 training (50 per species) and 2,460 test (10 per species) | Training, validation, test |
+| [iNaturalist API](https://api.inaturalist.org/v1/docs/) (the live site) | `0_download_recent.py` asks for up to 10 confirmed, wild, reusable-licence photos per species, taken in 2022 or later | Over 2,000 | A second test on photos newer than anything in the archive |
+
+The photos themselves are not stored in this repository: they are a few GB, and they belong to their photographers. The two download scripts fetch them again from the original sources. What is stored here, in `data`:
+
+- `species.csv`: the 246 species (label, Latin name, everyday name, order).
+- `recent.csv`: every photo from the API, with a link to the sighting, the photographer and the licence.
+
+The archive is for non-commercial research and education use.
+
+### Why iNaturalist
 
 I chose it because the photos are taken by ordinary people outdoors (the kind someone would upload), the labels are checked at species level, every species has the same number of photos, and it comes with its own test set.
 
-Others I looked at:
+### Other data sets I explored
 
 | Data set | Why not |
 |---|---|

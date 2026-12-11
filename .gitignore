@@ -1,4 +1,5 @@
-data/
+# the photo folders stay off GitHub; the small .csv lists in data are kept
+data/*/
 models/
 __pycache__/
 *.log

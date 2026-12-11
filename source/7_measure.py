@@ -21,6 +21,15 @@ from PIL import Image
 
 from common import DATA, FINAL_MODEL, RESULTS, Photos, build_model, predict, read_species
 
+
+def top1_and_top5(chances, labels):
+    """How often the first guess is right, and how often the answer is in the best five."""
+    five_guesses = chances.topk(5).indices
+    top1 = (chances.argmax(1) == labels).float().mean().item()
+    top5 = (five_guesses == labels[:, None]).any(1).float().mean().item()
+    return top1, top5
+
+
 if __name__ == "__main__":
     OUT = RESULTS / "measure"
     OUT.mkdir(parents=True, exist_ok=True)
@@ -31,14 +40,19 @@ if __name__ == "__main__":
     chances, labels = predict(model, "test")
 
     first_guess = chances.argmax(1)
-    five_guesses = chances.topk(5).indices
-    top1 = (first_guess == labels).float().mean().item()
-    top5 = (five_guesses == labels[:, None]).any(1).float().mean().item()
+    top1, top5 = top1_and_top5(chances, labels)
+
+    # Second test: photos taken in 2022 or later (0_download_recent.py).
+    # If the score drops here, the world has drifted away from the training photos.
+    recent_chances, recent_labels = predict(model, "recent")
+    recent_top1, recent_top5 = top1_and_top5(recent_chances, recent_labels)
 
     lines = [f"model: {FINAL_MODEL}, test photos: {len(labels)}, species: {len(species)}",
              f"top-1 accuracy: {top1:.1%}",
              f"top-5 accuracy: {top5:.1%}",
-             f"pure guessing: {1 / len(species):.2%}"]
+             f"pure guessing: {1 / len(species):.2%}",
+             f"recent photos ({len(recent_labels)}, taken 2022 or later): "
+             f"top-1 {recent_top1:.1%}, top-5 {recent_top5:.1%}"]
 
     # Score per species (each has 10 test photos).
     right = Counter(labels[first_guess == labels].tolist())

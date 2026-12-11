@@ -6,6 +6,9 @@
 #                               comparing versions, choosing the "not sure" cut-off
 #   test        10 per species  the official val photos. Used once, at the end,
 #                               for the number I report.
+#   recent      up to 10 per species  photos taken in 2022 or later
+#                               (0_download_recent.py). A second test: does the
+#                               model still work on newer photos?
 # Why three and not two: every choice I make by looking at the validation
 # score leaks a little of those photos into the model. The test photos stay
 # clean because no choice is ever made with them.
@@ -37,8 +40,9 @@ if __name__ == "__main__":  # Windows needs this line before helper processes st
             part = "validation" if i < 10 else "train"
             rows.append([f"train_mini/{folder}/{name}", species["label"], part])
 
-        for file in sorted((DATA / "val" / folder).glob("*.jpg")):
-            rows.append([f"val/{folder}/{file.name}", species["label"], "test"])
+        for source, part in [("val", "test"), ("recent", "recent")]:
+            for file in sorted((DATA / source / folder).glob("*.jpg")):
+                rows.append([f"{source}/{folder}/{file.name}", species["label"], part])
 
     with open(DATA / "split.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -49,7 +53,7 @@ if __name__ == "__main__":  # Windows needs this line before helper processes st
     files = [row[0] for row in rows]
     assert len(files) == len(set(files)), "a photo is in two parts"
 
-    lines = [f"{part}: {len(Photos(part))} photos" for part in ["train", "validation", "test"]]
+    lines = [f"{part}: {len(Photos(part))} photos" for part in ["train", "validation", "test", "recent"]]
 
     # Load one batch the way the model will get it, and look at it.
     images, labels = next(iter(loader("train", varied, shuffle=True)))
