@@ -2,9 +2,15 @@
 
 Show it a photo of a wild mammal. It names the species, lists its five best guesses with a percent for each, and says "not sure" when its confidence is low.
 
-It is a pretrained ResNet-50 fine-tuned on 246 mammal species from iNaturalist 2021.
-
 Capstone project, Machine Learning and AI Bootcamp, University of Arizona. Greighlin Vasconcellos.
+
+## How it works
+
+I did not teach a model to see from nothing. I started with ResNet-50, a model that has already looked at over a million everyday pictures and knows edges, fur, eyes and shapes. Its last layer names everyday objects, so I swapped that layer for a new one with 246 answers, one for each mammal species.
+
+Then I trained it on mammal photos from iNaturalist, in two rounds. First only the new last layer, which is quick and gives a first score to beat. Then the whole model, gently, so it adapts to mammals without forgetting what it already knows. While it trains, each photo is randomly cropped, flipped and recoloured, so the model has to learn what the animal looks like and cannot just memorise the pictures.
+
+The score comes from photos the model never saw during training, so it is an honest one. When you give the demo a photo, the model gives every species a chance from 0 to 100%. The page shows the top five, and if the best one is below a set confidence level it says "not sure" instead of guessing.
 
 ## Use it
 
