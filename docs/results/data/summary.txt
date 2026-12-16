@@ -1,0 +1,7 @@
+train_mini: 12300 photos, 246 species, 50 to 50 photos per species
+val: 2460 photos, 246 species, 10 to 10 photos per species
+recent: 2325 photos, 233 species, 7 to 10 photos per species
+broken files: 0
+photo width: 75 to 500 px, height: 75 to 500 px
+pure guessing would be right 1 time in 246 = 0.41%
+species per order: Rodentia 64, Artiodactyla 55, Carnivora 54, Primates 16, Lagomorpha 13, Diprotodontia 10, Chiroptera 9, Eulipotyphla 7, Perissodactyla 5, Pilosa 3, Didelphimorphia 2, Monotremata 2, Proboscidea 2, Cingulata 1, Dermoptera 1, Hyracoidea 1, Sirenia 1

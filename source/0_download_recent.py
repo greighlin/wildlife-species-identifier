@@ -34,6 +34,7 @@ def ask(path, **params):
 
 
 rows = []
+listed = set()
 for species in read_species():
     # The archive gives the Latin name. The API wants its own number for the
     # species, so I search the mammals for a species with exactly that name.
@@ -53,6 +54,9 @@ for species in read_species():
     for sighting in sightings:
         photo = sighting["photos"][0]  # the first photo of the sighting
         file = folder / f"{photo['id']}.jpg"
+        if file in listed:  # the same photo can be attached to two sightings: count it once
+            continue
+        listed.add(file)
         # "medium" = longest side 500 px, the same size as the archive photos
         photo_url = photo["url"].replace("square", "medium")
         if not file.exists():  # so a second run only fetches what is missing
